@@ -1,9 +1,9 @@
 ---
 name: codex-implementation
-description: Ask Codex CLI (gpt-6.1-sol at high reasoning effort) to implement scoped code changes in the current repository, then have Claude inspect the resulting diff and verification. This is how the Codex model is invoked for implementation work. Use only when the user explicitly asks to delegate implementation to Codex/gpt-6.1-sol; by default implementation goes to Claude agents and gpt-6.1-sol cross-checks.
+description: Ask Codex CLI (gpt-6.2-sol at high reasoning effort) to implement scoped code changes in the current repository, then have Claude inspect the resulting diff and verification. This is how the Codex model is invoked for implementation work. Use only when the user explicitly asks to delegate implementation to Codex/gpt-6.2-sol; by default implementation goes to Claude agents and gpt-6.2-sol cross-checks.
 ---
 
-Delegate a **bounded** implementation task to the Codex CLI (gpt-6.1-sol, high reasoning, explicitly selected below), then bring the diff
+Delegate a **bounded** implementation task to the Codex CLI (gpt-6.2-sol, high reasoning, explicitly selected below), then bring the diff
 back for Claude to review and verify. Claude remains responsible for scoping the task,
 reviewing the diff, running or checking verification, and explaining the final result. Do not
 let Codex commit, push, deploy, or edit global config. Codex output is **evidence, not
@@ -16,7 +16,7 @@ authority**.
   CODEX="$(command -v codex || echo "$HOME/Library/pnpm/bin/codex")"
   ```
   Both `~/.local/bin/codex` (standalone, first on PATH) and the pnpm global must be
-  codex-cli 0.159.2 or newer for gpt-6.1-sol.
+  codex-cli 0.169.0 or newer for the gpt-6.2 models.
 - If the CLI reports `"requires a newer version of Codex"` or `"model is not supported"`,
   upgrade with `codex update` (standalone) and `pnpm add -g @openai/codex@<latest version>`
   (pnpm may hold back the newest release unless you name it), then retry.
@@ -42,7 +42,7 @@ authority**.
 4. **Run with repo write access:**
    ```bash
    "$CODEX" exec \
-     -m gpt-6.1-sol -c 'model_reasoning_effort="high"' \
+     -m gpt-6.2-sol -c 'model_reasoning_effort="high"' \
      -C "$PWD" \
      --add-dir "$ARTIFACT_DIR" \
      -s workspace-write \
