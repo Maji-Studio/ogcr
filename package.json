@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.0.0",
   "description": "OGCR monorepo — the OGCR design system and the apps that consume it.",
-  "packageManager": "pnpm@11.3.0",
+  "packageManager": "pnpm@11.28.13",
   "engines": {
     "node": ">=20.19"
   },
