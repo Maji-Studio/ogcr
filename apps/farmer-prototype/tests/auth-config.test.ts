@@ -8,4 +8,12 @@ describe("Auth configuration", () => {
       !env.ALLOW_SELF_SIGNUP
     );
   });
+
+  // Better Auth rejects every auth request when the Drizzle schema lacks a
+  // column it expects. The build does not catch that.
+  it("has a Drizzle schema that Better Auth accepts", async () => {
+    const context = await auth.$context;
+    expect(context.checkSchema).toBeDefined();
+    await context.checkSchema?.();
+  });
 });
