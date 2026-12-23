@@ -33,14 +33,14 @@
     "@phosphor-icons/react": "^2.1.10",
     "@tanstack/react-query": "^5.101.0",
     "@tanstack/react-table": "^8.21.3",
-    "better-auth": "^1.6.16",
+    "better-auth": "^1.7.7",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "date-fns": "^4.4.0",
     "drizzle-orm": "^0.45.2",
     "drizzle-zod": "^0.8.3",
-    "maplibre-gl": "^5.24.0",
-    "next": "16.2.9",
+    "maplibre-gl": "^5.24.1",
+    "next": "16.4.6",
     "pg": "^8.21.0",
     "react": "19.2.7",
     "react-dom": "19.2.7",
@@ -62,10 +62,10 @@
     "dotenv": "^17.4.2",
     "drizzle-kit": "^0.31.10",
     "eslint": "^9.39.4",
-    "eslint-config-next": "16.2.9",
+    "eslint-config-next": "16.4.6",
     "tailwindcss": "^4.3.0",
     "tsx": "^4.22.4",
     "typescript": "^6.0.3",
-    "vitest": "^4.1.8"
+    "vitest": "^4.1.10"
   }
 }
