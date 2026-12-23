@@ -78,6 +78,9 @@ async function sendAuthEmail(args: {
 export const auth = betterAuth({
   database: drizzleAdapter(db, {
     provider: "pg",
+    // Better Auth uses up a reset token before it saves the new password.
+    // One transaction keeps the link usable if the save fails.
+    transaction: true,
     schema: {
       user: schema.users,
       session: schema.sessions,

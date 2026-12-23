@@ -124,3 +124,4 @@ The auth layer uses Better Auth directly, but you can abstract it further:
 - `/admin/users` is intentionally a scaffold route in this template
 - Invite UI/workflow can be built on top of the existing auth and mail plumbing
 - Next.js 16 proxy runs in Node.js runtime (not Edge) to support database operations
+- Rate limits count per client IP from `x-forwarded-for`. If the host sends more than one address in that header (a CDN in front of a reverse proxy), set `advanced.ipAddress.trustedProxies` in `better-auth.ts`; without it all visitors share one limit
